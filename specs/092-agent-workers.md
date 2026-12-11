@@ -8,8 +8,8 @@ On main:
 
 - A worker reports its sandbox mode, and a run that needs a sandbox goes only to a worker that
   reports one, by the rules of [Routing](#routing).
-- A worker with `sandbox.mode: user` runs the check of [Start](#start) before it enrolls or polls.
-  `dagu worker --check` does not run it yet.
+- A worker with `sandbox.mode: user` runs the check of [Start](#start) before it enrolls or polls,
+  and `dagu worker --check` runs it too.
 
 - On a worker, an `agent.run` step fails when Dagu sets up its executor, before its CLI starts:
   `step "<name>": agent.run is not supported on a worker by this version of Dagu yet; run the DAG
@@ -30,9 +30,8 @@ On main:
 - A worker reports the status of each step, with its child runs, to the coordinator. A task carries
   a snapshot of each skill of its DAG.
 
-Not implemented yet: the check of [Start](#start) in `dagu worker --check`, the [clean state
-between runs](#clean-state-between-runs), the stop of a worker [when isolation is
-lost](#when-isolation-is-lost), and [`agent.run` on a worker](#agentrun-on-a-worker).
+Not implemented yet: the [clean state between runs](#clean-state-between-runs), the stop of a worker
+[when isolation is lost](#when-isolation-is-lost), and [`agent.run` on a worker](#agentrun-on-a-worker).
 
 ## Scope
 
@@ -219,8 +218,8 @@ and that it can switch to the configured `sandbox.uid` and `sandbox.gid`. A fail
 failed check and stops the worker with exit code 1.
 
 With `sandbox.mode: user`, `dagu worker --check` runs this check too, beside its check of the link
-to the coordinator ([Spec 108](108-peer-transport.md)). On main, Dagu also checks the same
-prerequisites before each isolated untrusted step, and `dagu worker --check` checks only the link.
+to the coordinator ([Spec 108](108-peer-transport.md)). Dagu also checks the same prerequisites
+before each isolated untrusted step.
 
 ### Clean state between runs
 
